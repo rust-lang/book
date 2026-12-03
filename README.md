@@ -6,7 +6,7 @@ This repository contains the source of "The Rust Programming Language" book.
 
 [The book is available in dead-tree form from No Starch Press][nostarch].
 
-[nostarch]: https://nostarch.com/rust-programming-language-2nd-edition
+[nostarch]: https://nostarch.com/rust-programming-language-3e
 
 You can also read the book for free online. Please see the book as shipped with
 the latest [stable], [beta], or [nightly] Rust releases. Be aware that issues
@@ -20,6 +20,24 @@ releases are updated less frequently.
 See the [releases] to download just the code of all the code listings that appear in the book.
 
 [releases]: https://github.com/rust-lang/book/releases
+
+## Development status
+
+As of the 3rd print edition of *The Rust Programming Language*, we consider the book to be complete
+in its coverage of important Rust topics. Thanks to Rust's backwards compatibility guarantees, all
+of the code examples in the book that compile will continue to compile as long as your `Cargo.toml`
+specifies `edition = "2024"`.
+
+Therefore, we are currently pausing the acceptance of new issues and pull requests. [Much like
+Donald Knuth](https://www-cs-faculty.stanford.edu/~knuth/moratorium.html), we are experiencing a
+deluge of reports and need a chance to gradually catch up.
+
+Any issues or pull requests filed will be automatically closed, unless the account opening them is
+in the rust-lang GitHub organization or the issue is for a translation. Issues for translations of
+the book are exempt so that people working on translations can continue to find each other.
+
+If Rust makes major changes or additions, we will re-evaluate the pause at that time. We will
+continue to update compiler output in the online edition of the book with each stable Rust release.
 
 ## Requirements
 
@@ -68,24 +86,6 @@ To run the tests:
 $ cd packages/trpl
 $ mdbook test --library-path packages/trpl/target/debug/deps
 ```
-
-## Contributing
-
-We'd love your help! Please see [CONTRIBUTING.md][contrib] to learn about the
-kinds of contributions we're looking for.
-
-[contrib]: https://github.com/rust-lang/book/blob/main/CONTRIBUTING.md
-
-Because the book is [printed][nostarch], and because we want
-to keep the online version of the book close to the print version when
-possible, it may take longer than you're used to for us to address your issue
-or pull request.
-
-So far, we've been doing a larger revision to coincide with [Rust Editions](https://doc.rust-lang.org/edition-guide/). Between those larger
-revisions, we will only be correcting errors. If your issue or pull request
-isn't strictly fixing an error, it might sit until the next time that we're
-working on a large revision: expect on the order of months or years. Thank you
-for your patience!
 
 ### Translations
 
