@@ -4,8 +4,8 @@ authors = ["Steve Klabnik", "Carol Nichols", "Chris Krycho", "Contributions from
 language = "pt-BR"
 
 [output.html]
-additional-css = ["ferris.css", "theme/2018-edition.css", "theme/semantic-notes.css", "theme/listing.css"]
-additional-js = ["ferris.js"]
+additional-css = ["ferris.css", "theme/2018-edition.css", "theme/semantic-notes.css", "theme/listing.css", "theme/reading-progress.css"]
+additional-js = ["ferris.js", "theme/reading-progress.js"]
 git-repository-url = "https://github.com/BeemerCodes/Rust-book-PT-BR"
 
 [output.html.search]

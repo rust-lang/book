@@ -1,0 +1,343 @@
+/* Reading Progress & Resume Position UI for mdBook */
+
+/* Current page reading progress bar along bottom of menu bar */
+#rustbook-page-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#rustbook-page-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--sidebar-active, #2b79a2);
+  transition: width 0.12s ease-out;
+}
+
+/* Menu bar button & popover */
+.rustbook-progress-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+#rustbook-progress-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--menu-bar-height, 50px);
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--icons, inherit);
+  cursor: pointer;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+#rustbook-progress-toggle:hover,
+#rustbook-progress-toggle[aria-expanded="true"] {
+  color: var(--icons-hover, var(--fg));
+}
+
+#rustbook-progress-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+#rustbook-progress-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  background: var(--theme-popup-bg, var(--bg));
+  color: var(--fg);
+  border: 1px solid var(--theme-popup-border, var(--table-border-color));
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 200;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  text-align: left;
+  display: none;
+}
+
+#rustbook-progress-popover.open {
+  display: block;
+}
+
+.rustbook-popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.rustbook-popover-title {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.rustbook-popover-percent {
+  font-weight: 700;
+  color: var(--sidebar-active, var(--links));
+}
+
+.rustbook-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sidebar-spacer, rgba(128, 128, 128, 0.2));
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.rustbook-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--sidebar-active, var(--links));
+  transition: width 0.25s ease;
+}
+
+.rustbook-popover-meta {
+  font-size: 1.2rem;
+  opacity: 0.78;
+  margin-bottom: 12px;
+}
+
+.rustbook-popover-saved {
+  padding: 10px;
+  border-radius: 5px;
+  background: var(--quote-bg, rgba(128, 128, 128, 0.08));
+  border: 1px solid var(--quote-border, var(--table-border-color));
+  margin-bottom: 10px;
+}
+
+.rustbook-popover-saved-label {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  margin-bottom: 3px;
+}
+
+.rustbook-popover-saved-chapter {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 3px;
+}
+
+.rustbook-popover-saved-snippet {
+  font-size: 1.2rem;
+  opacity: 0.78;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rustbook-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rustbook-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--theme-popup-border, var(--table-border-color));
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.rustbook-btn:hover {
+  background: var(--theme-hover, rgba(128, 128, 128, 0.12));
+}
+
+.rustbook-btn-primary {
+  background: var(--sidebar-active, var(--links));
+  border-color: var(--sidebar-active, var(--links));
+  color: #ffffff;
+}
+
+.rustbook-btn-primary:hover {
+  opacity: 0.9;
+  background: var(--sidebar-active, var(--links));
+}
+
+.rustbook-btn-danger {
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+.rustbook-btn-danger:hover {
+  opacity: 1;
+  border-color: var(--blockquote-caution-color, #d91b29);
+  color: var(--blockquote-caution-color, #d91b29);
+}
+
+/* Sidebar progress summary */
+#rustbook-sidebar-progress {
+  padding: 12px 14px;
+  margin: 0 0 8px 0;
+  border-bottom: 1px solid var(--sidebar-spacer, rgba(128, 128, 128, 0.2));
+  font-size: 1.25rem;
+  color: var(--sidebar-fg);
+}
+
+.rustbook-sidebar-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.rustbook-sidebar-progress-pct {
+  color: var(--sidebar-active);
+}
+
+.rustbook-sidebar-progress-sub {
+  font-size: 1.15rem;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+.rustbook-sidebar-resume-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--sidebar-active) !important;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rustbook-sidebar-resume-link:hover {
+  text-decoration: underline;
+}
+
+/* Chapter status indicators in sidebar */
+#mdbook-sidebar ol.chapter a.rustbook-ch-done::after {
+  content: " ✓";
+  font-size: 0.85em;
+  color: var(--sidebar-active);
+  opacity: 0.9;
+}
+
+#mdbook-sidebar ol.chapter a.rustbook-ch-started::after {
+  content: " •";
+  font-size: 0.9em;
+  color: var(--sidebar-active);
+  opacity: 0.65;
+}
+
+/* Resume reading banner at top of main content */
+#rustbook-resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin: 0 0 20px 0;
+  border-radius: 6px;
+  background: var(--quote-bg, rgba(128, 128, 128, 0.1));
+  border: 1px solid var(--quote-border, var(--table-border-color));
+  border-left: 4px solid var(--sidebar-active, var(--links));
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.rustbook-banner-info {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.rustbook-banner-label {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.rustbook-banner-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rustbook-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rustbook-banner-actions .rustbook-btn {
+  width: auto;
+  padding: 6px 12px;
+}
+
+.rustbook-banner-close {
+  border: none;
+  background: none;
+  color: var(--fg);
+  opacity: 0.6;
+  font-size: 1.8rem;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.rustbook-banner-close:hover {
+  opacity: 1;
+}
+
+/* Visual highlight when jumping to saved centered element */
+@keyframes rustbook-highlight-pulse {
+  0% {
+    background-color: rgba(43, 121, 162, 0.25);
+    box-shadow: -4px 0 0 0 var(--sidebar-active, #2b79a2);
+  }
+  70% {
+    background-color: rgba(43, 121, 162, 0.12);
+    box-shadow: -4px 0 0 0 var(--sidebar-active, #2b79a2);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.rustbook-resume-highlight {
+  animation: rustbook-highlight-pulse 2.4s ease-out forwards;
+  border-radius: 3px;
+}
+
+@media only screen and (max-width: 520px) {
+  #rustbook-progress-toggle .rustbook-progress-pct-label {
+    display: none;
+  }
+}
