@@ -1,5 +1,24 @@
 /* Reading Progress & Resume Position UI for mdBook */
 
+/* Keep the top menu bar fixed while scrolling (desktop & mobile) */
+#mdbook-menu-bar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0 !important;
+  flex-wrap: nowrap;
+}
+
+#mdbook-menu-bar .left-buttons,
+#mdbook-menu-bar .right-buttons {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#mdbook-menu-bar .menu-title {
+  min-width: 0;
+}
+
 /* Current page reading progress bar along bottom of menu bar */
 #rustbook-page-progress-track {
   position: absolute;
@@ -337,7 +356,28 @@
 }
 
 @media only screen and (max-width: 520px) {
-  #rustbook-progress-toggle .rustbook-progress-pct-label {
-    display: none;
+  #mdbook-menu-bar .right-buttons {
+    margin: 0 6px;
+  }
+
+  #mdbook-menu-bar .menu-title {
+    font-size: 1.8rem;
+  }
+
+  #rustbook-progress-toggle {
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 1.25rem;
+  }
+
+  #rustbook-progress-popover {
+    position: fixed;
+    top: calc(var(--menu-bar-height, 50px) + 4px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - var(--menu-bar-height, 50px) - 20px);
+    overflow-y: auto;
   }
 }
