@@ -176,8 +176,8 @@ changes to the reference count in a thread-safe way.
 #### Atomic Reference Counting with `Arc<T>`
 
 Fortunately, `Arc<T>` _is_ a type like `Rc<T>` that is safe to use in
-concurrent situations. The _a_ stands for _atomic_, meaning it’s an _atomically
-reference-counted_ type. Atomics are an additional kind of concurrency
+concurrent situations. The _A_ stands for _Atomic_, meaning it’s an _Atomically
+Reference Counted_ type. Atomics are an additional kind of concurrency
 primitive that we won’t cover in detail here: See the standard library
 documentation for [`std::sync::atomic`][atomic]<!-- ignore --> for more
 details. At this point, you just need to know that atomics work like primitive
