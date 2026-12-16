@@ -163,10 +163,10 @@ here in Listing 20-27.
 
 </Listing>
 
-At the time, we skipped over some details in this code. In [“The `match`
-Control Flow Construct”][the-match-control-flow-construct]<!-- ignore -->
-section in Chapter 6, we discussed that `match` arms must all return the same
-type. So, for example, the following code doesn’t work:
+At the time, we skipped over some details in this code. Recall from [“Using
+`if` in a `let` Statement”][if-in-let]<!-- ignore --> in Chapter 3 that the
+arms of an `if` expression must have the same type. The same rule applies to
+the arms of a `match` expression. For example, the following code doesn’t work:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-08-match-arms-different-types/src/main.rs:here}}
@@ -298,6 +298,6 @@ Next, we’ll talk about functions and closures!
 
 [encapsulation-that-hides-implementation-details]: ch18-01-what-is-oo.html#encapsulation-that-hides-implementation-details
 [string-slices]: ch04-03-slices.html#string-slices
-[the-match-control-flow-construct]: ch06-02-match.html#the-match-control-flow-construct
+[if-in-let]: ch03-05-control-flow.html#using-if-in-a-let-statement
 [using-trait-objects-to-abstract-over-shared-behavior]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
 [newtype]: ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern
