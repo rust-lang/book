@@ -339,9 +339,10 @@ the return type specified as `impl Summary` wouldn’t work:
 
 Returning either a `NewsArticle` or a `SocialPost` isn’t allowed due to
 restrictions around how the `impl Trait` syntax is implemented in the compiler.
-We’ll cover how to write a function with this behavior in the [“Using Trait
-Objects to Abstract over Shared Behavior”][trait-objects]<!-- ignore -->
-section of Chapter 18.
+One way to return either type is to use a trait object, such as
+`Box<dyn Summary>`. We’ll cover trait objects in the [“Using Trait Objects to
+Abstract over Shared Behavior”][trait-objects]<!-- ignore --> section of
+Chapter 18.
 
 ### Using Trait Bounds to Conditionally Implement Methods
 

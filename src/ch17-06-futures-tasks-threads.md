@@ -16,10 +16,10 @@ don’t have threads.
 
 The async model provides a different—and ultimately complementary—set of
 tradeoffs. In the async model, concurrent operations don’t require their own
-threads. Instead, they can run on tasks, as when we used `trpl::spawn_task` to
-kick off work from a synchronous function in the streams section. A task is
-similar to a thread, but instead of being managed by the operating system, it’s
-managed by library-level code: the runtime.
+threads. Instead, they can run on tasks, as we saw in [“Creating a New Task
+with `spawn_task`”][spawn-task]<!-- ignore -->. A task is similar to a thread,
+but instead of being managed by the operating system, it’s managed by
+library-level code: the runtime.
 
 There’s a reason the APIs for spawning threads and spawning tasks are so
 similar. Threads act as a boundary for sets of synchronous operations;
@@ -100,6 +100,7 @@ as your Rust programs get bigger. In addition, we’ll discuss how Rust’s idio
 relate to those you might be familiar with from object-oriented programming.
 
 [ch16]: ch16-00-concurrency.html
+[spawn-task]: ch17-02-concurrency-with-async.html#creating-a-new-task-with-spawn_task
 [combining-futures]: ch17-03-more-futures.html#building-our-own-async-abstractions
 [streams]: ch17-04-streams.html#composing-streams
 [ch21]: ch21-00-final-project-a-web-server.html

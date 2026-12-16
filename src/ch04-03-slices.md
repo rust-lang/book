@@ -277,7 +277,7 @@ and `&str` values.
 If we have a string slice, we can pass that directly. If we have a `String`, we
 can pass a slice of the `String` or a reference to the `String`. This
 flexibility takes advantage of deref coercions, a feature we will cover in
-the [“Using Deref Coercions in Functions and Methods”][deref-coercions]<!--
+the [“Using Deref Coercion in Functions and Methods”][deref-coercions]<!--
 ignore --> section of Chapter 15.
 
 Defining a function to take a string slice instead of a reference to a `String`
@@ -331,4 +331,4 @@ Chapter 5 and look at grouping pieces of data together in a `struct`.
 [ch13]: ch13-02-iterators.html
 [ch6]: ch06-02-match.html#patterns-that-bind-to-values
 [strings]: ch08-02-strings.html#storing-utf-8-encoded-text-with-strings
-[deref-coercions]: ch15-02-deref.html#using-deref-coercions-in-functions-and-methods
+[deref-coercions]: ch15-02-deref.html#using-deref-coercion-in-functions-and-methods
