@@ -407,7 +407,7 @@ the `Vec`, confident that the underlying data in the futures will _not_ be
 moved. Listing 17-24 shows how to fix the code by calling the `pin!` macro
 where each of the three futures are defined and adjusting the trait object type.
 
-<Listing number="17-24" caption="Pinning the futures to enable moving them into the vector">
+<Listing number="17-24" file-name="src/main.rs" caption="Pinning the futures to enable moving them into the vector">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-24/src/main.rs:here}}
