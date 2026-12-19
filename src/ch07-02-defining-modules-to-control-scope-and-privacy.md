@@ -89,9 +89,14 @@ _src/garden.rs_, which is:
 Here, `pub mod vegetables;` means the code in _src/garden/vegetables.rs_ is
 included too. That code is:
 
+<Listing file-name="src/garden/vegetables.rs">
+
+
 ```rust,noplayground,ignore
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/quick-reference-example/src/garden/vegetables.rs}}
 ```
+
+</Listing>
 
 Now let’s get into the details of these rules and demonstrate them in action!
 
