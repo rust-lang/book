@@ -1,0 +1,19 @@
+name: Issue management
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  close-issue:
+    name: Close issue
+    if: ${{ ! contains(github.event.issue.labels.*.name, 'Translations') || github.event.issue.author_association != 'MEMBER' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write # Required by `gh issue close` to close issues.
+    steps:
+      - run: gh issue close $ISSUE --comment "We are pausing the creation of new issues at this time to focus on existing issues. Thank you for understanding."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.html_url }}
