@@ -42,8 +42,9 @@ reference to the value.
 The variable `x` holds an `i32` value `5`. We set `y` equal to a reference to
 `x`. We can assert that `x` is equal to `5`. However, if we want to make an
 assertion about the value in `y`, we have to use `*y` to follow the reference
-to the value it’s pointing to (hence, _dereference_) so that the compiler can
-compare the actual value. Once we dereference `y`, we have access to the
+to the value it’s pointing to (hence, _dereference_) so the type is valid for
+the compiler to accept, and the resulting code can compare the underlying value 
+at runtime. Once we dereference `y`, we have access to the
 integer value `y` is pointing to that we can compare with `5`.
 
 If we tried to write `assert_eq!(5, y);` instead, we would get this compilation
