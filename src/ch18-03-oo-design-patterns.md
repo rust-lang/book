@@ -512,10 +512,10 @@ now impossible because of the type system and the type checking that happens at
 compile time! This ensures that certain bugs, such as display of the content of
 an unpublished post, will be discovered before they make it to production.
 
-Try the tasks suggested at the start of this section on the `blog` crate as it
-is after Listing 18-21 to see what you think about the design of this version
-of the code. Note that some of the tasks might be completed already in this
-design.
+Try the tasks suggested in [“Evaluating the State Pattern”][evaluating]<!--
+ignore --> on the `blog` crate as it is after Listing 18-21 to see what you
+think about the design of this version of the code. Note that some of the
+tasks might be completed already in this design.
 
 We’ve seen that even though Rust is capable of implementing object-oriented
 design patterns, other patterns, such as encoding state into the type system,
@@ -544,3 +544,4 @@ haven’t seen their full capability yet. Let’s go!
 
 [more-info-than-rustc]: ch09-03-to-panic-or-not-to-panic.html#cases-in-which-you-have-more-information-than-the-compiler
 [macros]: ch20-05-macros.html#macros
+[evaluating]: #evaluating-the-state-pattern

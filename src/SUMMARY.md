@@ -19,7 +19,7 @@
   - [Control Flow](ch03-05-control-flow.md)
 
 - [Understanding Ownership](ch04-00-understanding-ownership.md)
-  - [What is Ownership?](ch04-01-what-is-ownership.md)
+  - [What Is Ownership?](ch04-01-what-is-ownership.md)
   - [References and Borrowing](ch04-02-references-and-borrowing.md)
   - [The Slice Type](ch04-03-slices.md)
 
@@ -37,7 +37,7 @@
   - [Packages and Crates](ch07-01-packages-and-crates.md)
   - [Control Scope and Privacy with Modules](ch07-02-defining-modules-to-control-scope-and-privacy.md)
   - [Paths for Referring to an Item in the Module Tree](ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md)
-  - [Bringing Paths Into Scope with the `use` Keyword](ch07-04-bringing-paths-into-scope-with-the-use-keyword.md)
+  - [Bringing Paths into Scope with the `use` Keyword](ch07-04-bringing-paths-into-scope-with-the-use-keyword.md)
   - [Separating Modules into Different Files](ch07-05-separating-modules-into-different-files.md)
 
 - [Common Collections](ch08-00-common-collections.md)
@@ -64,7 +64,7 @@
   - [Accepting Command Line Arguments](ch12-01-accepting-command-line-arguments.md)
   - [Reading a File](ch12-02-reading-a-file.md)
   - [Refactoring to Improve Modularity and Error Handling](ch12-03-improving-error-handling-and-modularity.md)
-  - [Adding Functionality with Test Driven Development](ch12-04-testing-the-librarys-functionality.md)
+  - [Adding Functionality with Test-Driven Development](ch12-04-testing-the-librarys-functionality.md)
   - [Working with Environment Variables](ch12-05-working-with-environment-variables.md)
   - [Redirecting Errors to Standard Error](ch12-06-writing-to-stderr-instead-of-stdout.md)
 
@@ -74,7 +74,7 @@
   - [Improving Our I/O Project](ch13-03-improving-our-io-project.md)
   - [Performance in Loops vs. Iterators](ch13-04-performance.md)
 
-- [More about Cargo and Crates.io](ch14-00-more-about-cargo.md)
+- [More About Cargo and Crates.io](ch14-00-more-about-cargo.md)
   - [Customizing Builds with Release Profiles](ch14-01-release-profiles.md)
   - [Publishing a Crate to Crates.io](ch14-02-publishing-to-crates-io.md)
   - [Cargo Workspaces](ch14-03-cargo-workspaces.md)
@@ -85,7 +85,7 @@
   - [Using `Box<T>` to Point to Data on the Heap](ch15-01-box.md)
   - [Treating Smart Pointers Like Regular References](ch15-02-deref.md)
   - [Running Code on Cleanup with the `Drop` Trait](ch15-03-drop.md)
-  - [`Rc<T>`, the Reference Counted Smart Pointer](ch15-04-rc.md)
+  - [`Rc<T>`, the Reference-Counted Smart Pointer](ch15-04-rc.md)
   - [`RefCell<T>` and the Interior Mutability Pattern](ch15-05-interior-mutability.md)
   - [Reference Cycles Can Leak Memory](ch15-06-reference-cycles.md)
 
@@ -98,12 +98,12 @@
 - [Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams](ch17-00-async-await.md)
   - [Futures and the Async Syntax](ch17-01-futures-and-syntax.md)
   - [Applying Concurrency with Async](ch17-02-concurrency-with-async.md)
-  - [Working With Any Number of Futures](ch17-03-more-futures.md)
+  - [Yielding Control to the Runtime](ch17-03-more-futures.md)
   - [Streams: Futures in Sequence](ch17-04-streams.md)
   - [A Closer Look at the Traits for Async](ch17-05-traits-for-async.md)
-  - [Futures, Tasks, and Threads](ch17-06-futures-tasks-threads.md)
+  - [Putting It All Together: Futures, Tasks, and Threads](ch17-06-futures-tasks-threads.md)
 
-- [Object Oriented Programming Features](ch18-00-oop.md)
+- [Object-Oriented Programming Features](ch18-00-oop.md)
   - [Characteristics of Object-Oriented Languages](ch18-01-what-is-oo.md)
   - [Using Trait Objects to Abstract over Shared Behavior](ch18-02-trait-objects.md)
   - [Implementing an Object-Oriented Design Pattern](ch18-03-oo-design-patterns.md)
@@ -122,7 +122,7 @@
 
 - [Final Project: Building a Multithreaded Web Server](ch21-00-final-project-a-web-server.md)
   - [Building a Single-Threaded Web Server](ch21-01-single-threaded.md)
-  - [From Single-Threaded to Multithreaded Server](ch21-02-multithreaded.md)
+  - [From a Single-Threaded to a Multithreaded Server](ch21-02-multithreaded.md)
   - [Graceful Shutdown and Cleanup](ch21-03-graceful-shutdown-and-cleanup.md)
 
 - [Appendix](appendix-00.md)
