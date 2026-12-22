@@ -4,9 +4,9 @@ use std::time::Duration;
 
 fn main() {
     trpl::block_on(async {
+        // ANCHOR: futures
         let (tx, mut rx) = trpl::channel();
 
-        // ANCHOR: futures
         let tx_fut = async {
             let vals = vec![
                 String::from("hi"),
