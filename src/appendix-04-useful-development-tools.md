@@ -49,12 +49,12 @@ $ cargo build
 warning: variable does not need to be mutable
  --> src/main.rs:2:9
   |
-2 |     let mut x = 0;
+2 |     let mut x = 42;
   |         ----^
   |         |
   |         help: remove this `mut`
   |
-  = note: `#[warn(unused_mut)]` on by default
+  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
 ```
 
 The warning suggests that we remove the `mut` keyword. We can automatically
@@ -65,7 +65,7 @@ fix`:
 $ cargo fix
     Checking myprogram v0.1.0 (file:///projects/myprogram)
       Fixing src/main.rs (1 fix)
-    Finished dev [unoptimized + debuginfo] target(s) in 0.59s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
 ```
 
 When we look at _src/main.rs_ again, we’ll see that `cargo fix` has changed the
