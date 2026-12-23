@@ -65,7 +65,7 @@ numbers into a vector of strings, we could use a closure, as in Listing 20-29.
 Or we could name a function as the argument to `map` instead of the closure.
 Listing 20-30 shows what this would look like.
 
-<Listing number="20-30" caption="Using the `String::to_string` function with the `map` method to convert numbers to strings">
+<Listing number="20-30" caption="Using the `ToString::to_string` function with the `map` method to convert numbers to strings">
 
 ```rust
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-30/src/main.rs:here}}
