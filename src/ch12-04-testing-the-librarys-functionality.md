@@ -37,7 +37,7 @@ the query. Listing 12-15 shows this test.
 
 <Listing number="12-15" file-name="src/lib.rs" caption="Creating a failing test for the `search` function for the functionality we wish we had">
 
-```rust,ignore,does_not_compile
+```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-15/src/lib.rs:here}}
 ```
 
